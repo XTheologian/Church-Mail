@@ -7798,7 +7798,7 @@ document.addEventListener("keydown", function (e) {
   if (e.ctrlKey && e.shiftKey && (e.key === "E" || e.key === "e")) { e.preventDefault(); try { localStorage.setItem("cm-owner", cmEditOn() ? "0" : "1"); } catch (x) {} render(false); }
 });
 function wallInline() {
-  var h = wallHtml({ body: null }).replace('class="wall locked" id="wall" data-locked="1"', 'class="wall wall-inline" id="wall-inline"');
+  var h = wallHtml({ body: null });
   return '<p class="nyn-soon">' + esc(UI[lang].soon) + '</p>' + h;
 }
 function itemBody(it) { return !!(it.body && (it.body.en || it.body.nl || it.body.id)); }
