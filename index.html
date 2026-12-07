@@ -7387,7 +7387,10 @@ function footer() {
   var hh = (location.hash || "").replace(/^#/, ""), cur = hh === "" ? "home" : hh === "p-bible" ? "bible" : hh === "p-news" ? "news" : hh === "p-devotions" ? "devotions" : "";
   dl.home = lang === "nl" ? "Voorpagina" : lang === "id" ? "Halaman depan" : "Front page";
   var dots = '<nav class="fdots" aria-label="Church Mail">' + ["bible", "news", "devotions"].map(function (k) { return '<a href="' + (k === cur ? "#" : pageHref(k)) + '" title="' + esc(dl[k]) + '" aria-label="' + esc(dl[k]) + '"' + (k === cur ? ' class="on" aria-current="page"' : (cur === "home" && k === "bible" ? ' class="hint"' : "")) + '></a>'; }).join("") + (cur === "home" ? '<a class="fnext" href="' + pageHref("bible") + '"><span>' + (lang === "nl" ? "Volgende pagina" : lang === "id" ? "Halaman berikutnya" : "Next page") + '</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>' : "") + '</nav>';
-  return dots + socialHtml();
+    return dots + '<div class="siteindex"><div class="sicols">' + groups + more + account + '</div></div>' +
+    '<footer class="legal"><span><a class="copylink" href="' + pageHref("copyright") + '">© 2026 ' + esc(SITE_NAME) + '</a> · ' + esc(UI[lang].gotMail) + '</span>' +
+    '<nav class="legal-links" aria-label="' + esc(f.info) + '">' + pageLinks(LEGAL_ORDER) + '</nav>' +
+    '<span class="legal-tag">' + esc(UI[lang].foot) + '</span></footer>' + socialHtml();
 }
 
 
