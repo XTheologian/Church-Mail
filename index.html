@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Church Mail</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
+  <script src="id-2.js"></script>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&family=Barlow+Condensed:wght@600;700;800&display=swap">
 <style>
@@ -7257,7 +7257,7 @@ var _bbArt0 = bbArt;
 bbArt = function (id) { var a = _bbArt0(id); if (a) { ["t", "d", "body"].forEach(function (k) { if (a[k] && a[k].en && !a[k].id) a[k].id = a[k].en; }); if (a.body === null) {} } return a; };
 
 var lang = (function () {
-  try { var s = localStorage.getItem("ecclesia-lang"); if (s === "en" || s === "nl") return s; } catch (e) {}
+  try { var s = localStorage.getItem("ecclesia-lang"); if (s === "en" || s === "nl" || s === "id") return s; } catch (e) {}
   var nv = String(navigator.language || "en").toLowerCase(); return nv.indexOf("nl") === 0 ? "nl" : (nv.indexOf("id") === 0 ? "id" : "en");
 })();
 
@@ -7362,7 +7362,8 @@ function header(curSec, curSub) {
   return '<div class="topbar"><span>' + esc(today) + '</span>' +
     '<div class="lang" role="group" aria-label="' + esc(u.language) + '"><span>' + esc(u.language) + '</span>' +
     '<button type="button" data-lang="en" aria-pressed="' + (lang === "en") + '">EN</button>' +
-    '<button type="button" data-lang="nl" aria-pressed="' + (lang === "nl") + '">NL</button></div></div>' +
+        '<button type="button" data-lang="nl" aria-pressed="' + (lang === "nl") + '">NL</button>' +
+    '<button type="button" data-lang="id" aria-pressed="' + (lang === "id") + '">ID</button></div></div>' +
     '<div class="masthead"><a href="#"><div class="name">' + esc(SITE_NAME) + '</div></a><div class="tag">' + esc(u.tag) + '</div></div>' +
     '<nav class="nav" aria-label="' + esc(u.sections) + '">' +
       '<button type="button" class="nav-toggle" data-navtoggle aria-expanded="false"><span>' + esc(u.sections) + '</span><span class="caret" aria-hidden="true">▾</span></button>' +
